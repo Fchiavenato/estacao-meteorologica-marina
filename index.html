@@ -162,6 +162,20 @@
         </div>
     </div>
 
+           <div class="grafico">
+        <h3>Umidade relativa (%)</h3>
+        <div class="areaGrafico">
+            <canvas id="graficoUmidade"></canvas>
+        </div>
+    </div>
+
+    <div class="grafico">
+        <h3>Ponto de orvalho (°C)</h3>
+        <div class="areaGrafico">
+            <canvas id="graficoOrvalho"></canvas>
+        </div>
+    </div>
+
 </section>
 
 <footer>
@@ -240,7 +254,9 @@ async function atualizarDados() {
 }
 
     let chartPressao = null;
-let chartTemperatura = null;
+    let chartTemperatura = null;
+    let chartUmidade = null;
+    let chartOrvalho = null;
 
 function criarGrafico(id, horarios, valores, cor) {
 
@@ -334,9 +350,22 @@ async function atualizarHistorico() {
                 ? null
                 : Number(registro.field1)
         );
+        const umidades = dados.feeds.map(registro =>
+    registro.field2 === null
+        ? null
+        : Number(registro.field2)
+);
 
+const orvalhos = dados.feeds.map(registro =>
+    registro.field4 === null
+        ? null
+        : Number(registro.field4)
+);
+        
         if (chartPressao) chartPressao.destroy();
         if (chartTemperatura) chartTemperatura.destroy();
+        if (chartUmidade) chartUmidade.destroy();
+        if (chartOrvalho) chartOrvalho.destroy();
 
         chartPressao = criarGrafico(
             "graficoPressao",
@@ -351,6 +380,20 @@ async function atualizarHistorico() {
             temperaturas,
             "#fbbf24"
         );
+
+        chartUmidade = criarGrafico(
+    "graficoUmidade",
+    horarios,
+    umidades,
+    "#4ade80"
+);
+
+chartOrvalho = criarGrafico(
+    "graficoOrvalho",
+    horarios,
+    orvalhos,
+    "#c4b5fd"
+);
 
     } catch (erro) {
         console.error("Erro no histórico:", erro);
